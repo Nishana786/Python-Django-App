@@ -1,0 +1,78 @@
+<!-- store/templates/store/order_detail.html -->
+{% extends "store/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    
+    <!-- Card Header -->
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Order #{{ order.id }}</h4>
+      <span>
+        {% if order.status == "Pending" %}
+          <span class="badge bg-warning text-dark">{{ order.status }}</span>
+        {% elif order.status == "Processing" %}
+          <span class="badge bg-info text-dark">{{ order.status }}</span>
+        {% elif order.status == "Completed" %}
+          <span class="badge bg-success">{{ order.status }}</span>
+        {% elif order.status == "Cancelled" %}
+          <span class="badge bg-danger">{{ order.status }}</span>
+        {% else %}
+          <span class="badge bg-secondary">{{ order.status }}</span>
+        {% endif %}
+      </span>
+    </div>
+    
+    <!-- Card Body -->
+    <div class="card-body">
+      <p><strong>Ordered At:</strong> {{ order.ordered_at|date:"d M Y, h:i A" }}</p>
+      <hr>
+      
+      <h5 class="mb-3">Items</h5>
+      <div class="list-group">
+        {% for item in order.items.all %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div class="d-flex align-items-center">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="me-3 rounded" style="width:60px; height:60px; object-fit:cover;">
+            {% endif %}
+            <div>
+              <strong>{{ item.product.name }}</strong><br>
+              <small class="text-muted">{{ item.quantity }} × ${{ item.price }}</small>
+            </div>
+          </div>
+          <span class="fw-bold">${{ item.quantity|floatformat:0|add:"0"|floatformat:0|floatformat:"0"|floatformat:"0"|add:""|add:item.price }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      
+      <hr>
+      <div class="d-flex justify-content-between">
+        <h5 class="mb-0">Total:</h5>
+        <h5 class="mb-0 text-success">${{ order.total_price }}</h5>
+      </div>
+    </div>
+    
+    <!-- Card Footer -->
+    <div class="card-footer text-end">
+      <a href="{% url 'my_orders' %}" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i> Back to Orders
+      </a>
+    </div>
+    
+  </div>
+</div>
+
+<style>
+.card {
+  margin-top: 30px;
+}
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #eee;
+}
+</style>
+{% endblock %}

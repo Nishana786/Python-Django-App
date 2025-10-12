@@ -1,0 +1,89 @@
+{% load django_bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SimpleComm{% endblock %}</title>
+
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+  <script src="https://kit.fontawesome.com/3d3b9f3d3d.js" crossorigin="anonymous"></script>
+
+  <style>
+   body {
+    background-color: black; /* set full page background to black */
+    padding-top: 70px;
+}
+    footer {
+      background-color: #02070cff;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+      width: 100%;
+    }
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+    }
+    .carousel-inner img {
+      height: 300px;
+      object-fit: cover;
+    }
+  </style>
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+ 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top   ">
+  <div class="container ">
+    <a class="navbar-brand" >SUNQUEST</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse " id="navbarNav">
+      <ul class="navbar-nav ms-auto justify-content-center">
+
+        <!-- Always visible -->
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Products</a></li>
+
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'my_orders' %}">My Orders</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'cart' %}">
+              <i class="fa-solid fa-cart-shopping"></i> Cart
+            </a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+         <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+
+          <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Signup</a></li>
+
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  {% block content %}{% endblock %}
+</div>
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 SimpleComm. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+{% extends "store/base.html" %}
+{% block title %}Home{% endblock %}
+{% load static %}
+
+{% block content %}
+
+<!-- Full-width Black Banner -->
+<div class="container-fluid p-0 bg-black full-banner position-relative btn-lg">
+
+    <!-- Banner Image -->
+    <img src="{% static 'store/image/pic3.jpg' %}" 
+         alt="Banner" 
+         class="banner-img">
+
+    <!-- Overlay Hero Text -->
+    <div class="hero-overlay text-white "id="products">
+        <h1 class="hero-title display-2 fw-bold ">Start Your Adventure Today</h1>
+        <p class="hero-text lead">
+            Doloremque, itaque aperiam facilis rerum, commodi, temporibus sapiente ad mollitia laborum quam quisquam esse error unde.
+            Tempora ex doloremque, labore, sunt repellat dolore, iste magni quos nihil ducimus libero ipsam.
+        </p>
+       <a href="{% url 'product_list' %}" class="btn btn-warning btn-lg mt-3">
+  Click Now
+</a>
+
+    </div>
+
+</div>
+
+<!-- Featured Products -->
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-white">Featured Products</h2>
+  <div class="row justify-content-center">
+    {% for product in products %}
+    <div class="col-md-3 mb-4">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+        <div class="card-body d-flex flex-column text-center">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text fw-bold">${{ product.price }}</p>
+          <div class="mt-auto d-flex justify-content-center">
+            <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary btn-lg p-0" style="width: 80px;">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Styles -->
+<style>
+/* Banner */
+.full-banner {
+    width: 100%;
+    height: 80vh;
+    background-color: black;
+    overflow: hidden;
+    position: relative;
+}
+
+.full-banner .banner-img {
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin-left: auto; /* right-align image */
+    max-width: 70%;
+}
+
+/* Hero Overlay Text */
+.hero-overlay {
+    position: absolute;
+    top: 50%;
+    left: 2rem;   /* adjust spacing from left */
+    transform: translateY(-50%);
+    max-width: 600px;
+}
+
+.hero-overlay h1 {
+    font-size: 2.5rem;
+}
+
+.hero-overlay p {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .full-banner .banner-img {
+        max-width: 100%;
+        object-position: center;
+    }
+    .hero-overlay {
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        padding: 0 1rem;
+    }
+    .hero-overlay h1 {
+        font-size: 2rem;
+    }
+    .hero-overlay p {
+        font-size: 1rem;
+    }
+}
+
+/* Product Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 1px solid #f1f1f1;
+}
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+.card-text {
+  font-size: 0.95rem;
+  color: #0d6efd;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+  border: none;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: linear-gradient(45deg, #0b5ed7, #0a58ca);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+ h1 {
+      color: white;
+      text-transform: uppercase;
+     font-style: italic;
+      letter-spacing: 3px;
+      text-shadow:30px;
+      animation: textFade 3s ease-in-out infinite;
+    }
+
+</style>
+
+{% endblock %}

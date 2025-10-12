@@ -1,0 +1,76 @@
+{% extends "store/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">My Orders</h4>
+    </div>
+    <div class="card-body">
+
+      {% if orders %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr>
+              <td>#{{ order.id }}</td>
+              <td>{{ order.ordered_at|date:"d M Y" }}</td>
+              <td>
+                {% if order.status == "Pending" %}
+                  <span class="badge bg-warning text-dark">{{ order.status }}</span>
+                {% elif order.status == "Processing" %}
+                  <span class="badge bg-info text-dark">{{ order.status }}</span>
+                {% elif order.status == "Completed" %}
+                  <span class="badge bg-success">{{ order.status }}</span>
+                {% elif order.status == "Cancelled" %}
+                  <span class="badge bg-danger">{{ order.status }}</span>
+                {% else %}
+                  <span class="badge bg-secondary">{{ order.status }}</span>
+                {% endif %}
+              </td>
+              <td>${{ order.total_price }}</td>
+              <td>
+                <a href="{% url 'order_detail' order.id %}" class="btn btn-primary btn-sm">
+                  <i class="fa-solid fa-eye"></i> View
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted">You have no orders.</p>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+
+<!-- Extra Styles -->
+<style>
+.card {
+  margin-top: 30px;
+}
+.table th {
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+.table td {
+  font-size: 0.95rem;
+}
+</style>
+{% endblock %}

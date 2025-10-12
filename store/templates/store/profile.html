@@ -1,0 +1,67 @@
+{% extends "store/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <!-- Black Header with Avatar -->
+        <div class="card-header text-center p-4" style="background-color: #000; color: #FFC107;">
+          <div class="mb-3">
+            <img src="{{ user.profile.avatar.url|default:'https://via.placeholder.com/100' }}" 
+                 class="rounded-circle border border-warning" width="100" height="100" alt="Profile">
+          </div>
+          <h4 class="mb-0">{{ user.get_full_name|default:user.username }}</h4>
+          <small>{{ user.email }}</small>
+        </div>
+
+        <div class="card-body p-4">
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+
+            <!-- Bootstrap Form with Icons -->
+            {% for field in form %}
+              <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">
+                  <i class="fa-solid fa-{{ field.name|default:'user' }}"></i> 
+                  {{ field.label }}
+                </label>
+                {% bootstrap_field field form_class="form-control form-control-lg shadow-sm" %}
+              </div>
+            {% endfor %}
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-warning btn-lg shadow" style="color: #000;">
+                <i class="fa-solid fa-user-pen"></i> Update Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Extra Styles -->
+<style>
+.card-header img {
+  transition: transform 0.3s ease;
+}
+.card-header img:hover {
+  transform: scale(1.1);
+}
+.form-control:focus {
+  border-color: #FFC107;
+  box-shadow: 0 0 10px rgba(255,193,7,0.2);
+}
+.btn-warning:hover {
+  background-color: #e6b800;
+  color: #000;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "store/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+
+    <div class="card shadow-lg border-0 rounded-3">
+      <!-- Header -->
+      <div class="card-header text-center" style="background-color: #000; color: #FFC107;">
+        <h4 class="mb-0">Login</h4>
+      </div>
+
+      <div class="card-body">
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-warning mb-3" style="background-color: #FFC107; color: #000; border: none;">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% bootstrap_form form %}
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-warning btn-lg mt-3" style="color: #000;">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-3 text-center" style="color: #000;">
+          Don’t have an account? <a href="{% url 'signup' %}" class="fw-bold" style="color:#FFC107;">Sign Up</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Extra Styles -->
+<style>
+.card {
+  margin-top: 40px;
+}
+.card-header {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.btn-warning:hover {
+  background-color: #e6b800;
+  color: #000;
+}
+</style>
+{% endblock %}

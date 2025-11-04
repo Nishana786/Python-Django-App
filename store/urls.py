@@ -5,6 +5,8 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('products/', views.product_list, name='product_list'),
     path('products/<slug:category_slug>/', views.product_list, name='product_list_by_category'),
+
+    # ✅ Product detail route (slug-based)
     path('product/<slug:slug>/', views.product_detail, name='product_detail'),
 
     # Cart
@@ -24,8 +26,8 @@ urlpatterns = [
     path('profile/', views.profile_view, name='profile'),
     path('my-orders/', views.my_orders, name='my_orders'),
 
-    #order
-        path('order/<int:order_id>/', views.order_detail, name='order_detail'),
-# 
-         path('about/', views.about, name='about'),
+    # Order
+    path('order/<int:order_id>/', views.order_detail, name='order_detail'),
+
+    path('about/', views.about, name='about'),
 ]

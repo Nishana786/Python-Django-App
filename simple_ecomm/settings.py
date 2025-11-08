@@ -3,14 +3,16 @@ Django settings for simple_ecomm project.
 """
 
 from pathlib import Path
+import os
+import dj_database_url
 
 # Base directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
-SECRET_KEY = 'django-insecure-+(29nr67&_e4(45m%ymj%5m6!a+7@z+)w1hw#2#6(x-nw#%4wu'
-DEBUG = True
-ALLOWED_HOSTS = []
+SECRET_KEY = os.environ.get('SECRET_KEY', 'fallback-secret-key')
+DEBUG = False
+ALLOWED_HOSTS = ['Python-Django-App.onrender.com']  # Change to your Render service name
 
 # Installed apps
 INSTALLED_APPS = [
@@ -53,16 +55,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'simple_ecomm.wsgi.application'
 
-# Database (PostgreSQL example)
+# Database
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'simple_ecomm_db',
-        'USER': 'simple_ecomm_user',
-        'PASSWORD': 'ecomm123',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+    )
 }
 
 # Password validation
@@ -81,8 +78,9 @@ USE_TZ = True
 
 # Static files
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# Media files (uploaded images)
+# Media files
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media/'
 
